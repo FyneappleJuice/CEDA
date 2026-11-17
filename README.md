@@ -12,13 +12,28 @@ Training uses **centralized training with decentralized execution (CTDE)**: each
 - **Learning**: QMIX mixer, prioritized replay, 5-step returns, target networks, curriculum learning, and periodic greedy (ε = 0) evaluation.
 - **Engineering**: headless mode for servers, batched multi-environment rollouts, CUDA BF16 mixed precision, and resumable checkpoints.
 
-## Repository contents
+## Repository structure
 
-| File | Description |
-|---|---|
-| `ceda_fgcs.py` | Environment, models, training loop, and evaluation (single script) |
-| `ctde_agent_marl_FGCS.pth` | Trained model: policy, mixer, target networks, and optimizer state |
-| `requirements.txt` | Python dependencies |
+```
+CEDA/
+├── train.py                  # Command-line entry point
+├── ceda/
+│   ├── config.py             # All constants: grid, hazards, rewards, hyperparameters, curriculum stages
+│   ├── environment.py        # Grid-world dispatch environment (drones, patients, wind / low-signal zones)
+│   ├── networks.py           # Entity transformers, shared local Q-network, central encoder, QMIX mixer
+│   ├── replay.py             # Prioritized joint replay buffer (sum tree)
+│   ├── agent.py              # CTDE agent: action selection, TD updates, target networks
+│   ├── curriculum.py         # Epsilon schedules and curriculum manager
+│   ├── evaluation.py         # Greedy (ε = 0) policy evaluation
+│   ├── metrics.py            # Per-episode tracking and metric export
+│   ├── training.py           # Main training loop
+│   └── utils.py              # Device selection, memory measurement
+├── models/
+│   └── ctde_agent_marl_FGCS.pth   # Trained model
+└── requirements.txt
+```
+
+To change the environment or hyperparameters, edit `ceda/config.py`.
 
 ## Installation
 
@@ -37,13 +52,13 @@ For GPU training, install the CUDA build of PyTorch that matches your system (se
 Quick check that everything works (2 short episodes):
 
 ```bash
-python ceda_fgcs.py --smoke-test --headless
+python train.py --smoke-test --headless
 ```
 
 Full training (12,000 episodes by default):
 
 ```bash
-python ceda_fgcs.py --headless --output-dir runs/exp1
+python train.py --headless --output-dir runs/exp1
 ```
 
 Leave out `--headless` to watch the simulation in a Pygame window.
@@ -51,7 +66,7 @@ Leave out `--headless` to watch the simulation in a Pygame window.
 Resume from a checkpoint:
 
 ```bash
-python ceda_fgcs.py --headless --output-dir runs/exp1 --resume runs/exp1/checkpoint_ep250.pt
+python train.py --headless --output-dir runs/exp1 --resume runs/exp1/checkpoint_ep250.pt
 ```
 
 ### Command-line options
@@ -85,10 +100,15 @@ python ceda_fgcs.py --headless --output-dir runs/exp1 --resume runs/exp1/checkpo
 ```python
 import torch
 
-ckpt = torch.load("ctde_agent_marl_FGCS.pth", map_location="cpu", weights_only=False)
+ckpt = torch.load("models/ctde_agent_marl_FGCS.pth", map_location="cpu", weights_only=False)
 print(ckpt["model_version"], ckpt["num_agents"], ckpt["grid_size"])
-policy_state = ckpt["policy_state_dict"]
-mixer_state = ckpt["mixer_state_dict"]
+from ceda.config import ACTION_DIM
+from ceda.networks import SharedLocalQNetwork, QMixer
+
+policy = SharedLocalQNetwork(ACTION_DIM)
+policy.load_state_dict(ckpt["policy_state_dict"])
+mixer = QMixer()
+mixer.load_state_dict(ckpt["mixer_state_dict"])
 ```
 
 ## License
