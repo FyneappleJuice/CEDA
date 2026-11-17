@@ -25,8 +25,8 @@ Training uses **centralized training with decentralized execution (CTDE)**: each
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/<your-username>/CEDA-FGCS.git
-cd CEDA-FGCS
+git clone https://github.com/FyneappleJuice/CEDA.git
+cd CEDA
 pip install -r requirements.txt
 ```
 
