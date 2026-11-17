@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Training outputs (the released model ctde_agent_marl_FGCS.pth is tracked)
+checkpoint_ep*.pt
+*.pth.tmp
+training_metrics.json
+training_metrics.jsonl
+runs/
+outputs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
