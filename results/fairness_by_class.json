@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "model": "ctde_agent_marl_FGCS.pth",
+    "model_sha256": "3d0df78d5291edb730bfb507568d2a9c0c5b0f03cf70842a14e329bc1abd6275",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "n_episodes": 100,
+    "seeds": "episode i uses seed 12345+i",
+    "class_basis": "initial (spawn-time) triage weight",
+    "response_time": "steps from spawn to delivery, delivered patients",
+    "cumulative_definition": "F_w(t) = (# class-w patients delivered within t steps of spawn) / (# class-w patients spawned)",
+    "bands": "95% percentile interval, episode-level bootstrap, 2000 resamples, seed 0"
+  },
+  "total_delivered": 4801,
+  "total_spawned": 5000,
+  "per_class": {
+    "W1 Stable": {
+      "n_spawned": 1676,
+      "n_delivered": 1563,
+      "n_expired": 113,
+      "response_time_mean": 92.57581573896353,
+      "response_time_sd": 58.72747758463548,
+      "response_time_median": 86.0,
+      "final_delivered_proportion": 0.9325775656324582,
+      "delivered_proportion_at_t": {
+        "25": {
+          "value": 0.151,
+          "ci95": [
+            0.1318,
+            0.1686
+          ]
+        },
+        "50": {
+          "value": 0.2912,
+          "ci95": [
+            0.2675,
+            0.3151
+          ]
+        },
+        "75": {
+          "value": 0.4111,
+          "ci95": [
+            0.3842,
+            0.4365
+          ]
+        },
+        "100": {
+          "value": 0.5298,
+          "ci95": [
+            0.5027,
+            0.5571
+          ]
+        },
+        "125": {
+          "value": 0.6348,
+          "ci95": [
+            0.6088,
+            0.662
+          ]
+        },
+        "150": {
+          "value": 0.7422,
+          "ci95": [
+            0.7164,
+            0.7679
+          ]
+        },
+        "175": {
+          "value": 0.8389,
+          "ci95": [
+            0.8159,
+            0.8615
+          ]
+        },
+        "200": {
+          "value": 0.9016,
+          "ci95": [
+            0.8842,
+            0.9176
+          ]
+        },
+        "220": {
+          "value": 0.9326,
+          "ci95": [
+            0.9162,
+            0.9467
+          ]
+        }
+      },
+      "steps_to_reach_proportion": {
+        "0.25": 43,
+        "0.5": 93,
+        "0.75": 152,
+        "0.9": 200
+      }
+    },
+    "W2 Urgent": {
+      "n_spawned": 1659,
+      "n_delivered": 1605,
+      "n_expired": 54,
+      "response_time_mean": 78.67476635514019,
+      "response_time_sd": 56.20944216989471,
+      "response_time_median": 66.0,
+      "final_delivered_proportion": 0.9674502712477396,
+      "delivered_proportion_at_t": {
+        "25": {
+          "value": 0.2055,
+          "ci95": [
+            0.1891,
+            0.2231
+          ]
+        },
+        "50": {
+          "value": 0.3918,
+          "ci95": [
+            0.3691,
+            0.4157
+          ]
+        },
+        "75": {
+          "value": 0.5371,
+          "ci95": [
+            0.5136,
+            0.56
+          ]
+        },
+        "100": {
+          "value": 0.6498,
+          "ci95": [
+            0.6251,
+            0.6736
+          ]
+        },
+        "125": {
+          "value": 0.7432,
+          "ci95": [
+            0.7206,
+            0.7648
+          ]
+        },
+        "150": {
+          "value": 0.8234,
+          "ci95": [
+            0.801,
+            0.8435
+          ]
+        },
+        "175": {
+          "value": 0.8987,
+          "ci95": [
+            0.8821,
+            0.9144
+          ]
+        },
+        "200": {
+          "value": 0.9445,
+          "ci95": [
+            0.9321,
+            0.9571
+          ]
+        },
+        "220": {
+          "value": 0.9675,
+          "ci95": [
+            0.9575,
+            0.9771
+          ]
+        }
+      },
+      "steps_to_reach_proportion": {
+        "0.25": 31,
+        "0.5": 69,
+        "0.75": 128,
+        "0.9": 177
+      }
+    },
+    "W3 Critical": {
+      "n_spawned": 1665,
+      "n_delivered": 1633,
+      "n_expired": 32,
+      "response_time_mean": 70.27005511328842,
+      "response_time_sd": 51.194685032222154,
+      "response_time_median": 56.0,
+      "final_delivered_proportion": 0.9807807807807808,
+      "delivered_proportion_at_t": {
+        "25": {
+          "value": 0.2138,
+          "ci95": [
+            0.1968,
+            0.2318
+          ]
+        },
+        "50": {
+          "value": 0.4589,
+          "ci95": [
+            0.4378,
+            0.4811
+          ]
+        },
+        "75": {
+          "value": 0.6012,
+          "ci95": [
+            0.5801,
+            0.6222
+          ]
+        },
+        "100": {
+          "value": 0.7195,
+          "ci95": [
+            0.6991,
+            0.7402
+          ]
+        },
+        "125": {
+          "value": 0.8096,
+          "ci95": [
+            0.7932,
+            0.8256
+          ]
+        },
+        "150": {
+          "value": 0.8901,
+          "ci95": [
+            0.876,
+            0.9037
+          ]
+        },
+        "175": {
+          "value": 0.9339,
+          "ci95": [
+            0.9209,
+            0.946
+          ]
+        },
+        "200": {
+          "value": 0.9694,
+          "ci95": [
+            0.9605,
+            0.9775
+          ]
+        },
+        "220": {
+          "value": 0.9808,
+          "ci95": [
+            0.974,
+            0.9872
+          ]
+        }
+      },
+      "steps_to_reach_proportion": {
+        "0.25": 29,
+        "0.5": 57,
+        "0.75": 108,
+        "0.9": 155
+      }
+    }
+  }
+}
