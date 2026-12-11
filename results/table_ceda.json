@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "model": "ctde_agent_marl_FGCS.pth",
+    "model_sha256": "3d0df78d5291edb730bfb507568d2a9c0c5b0f03cf70842a14e329bc1abd6275",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "n_episodes": 100,
+    "seeds": "episode i uses seed 12345+i (same as Fig. 7)",
+    "mission_success": "rescue_success AND safe_return",
+    "safe_return": "all patients resolved AND all drones landed",
+    "rescue_success": "all patients resolved AND all thresholds met",
+    "thresholds": {
+      "delivery_utilization": 0.7,
+      "triage_efficiency": 0.8,
+      "lower_triage_delivery_floor": 0.4,
+      "acuity_priority_score": 0.55,
+      "priority_fairness_attainment": 0.6,
+      "triage_delivery_ordering_score": 0.55,
+      "triage_response_time_ordering_score": 0.6
+    }
+  },
+  "total_spawned": 5000,
+  "total_died": 199,
+  "metrics": {
+    "delivery_rate": {
+      "mean": 0.9601999999999999,
+      "sd": 0.04065076688679869
+    },
+    "triage_efficiency": {
+      "mean": 0.9681123043398455,
+      "sd": 0.03535344816143575
+    },
+    "mission_success": {
+      "mean": 0.59,
+      "sd": 0.4943110704237103
+    },
+    "died": {
+      "mean": 1.99,
+      "sd": 2.032538344339934
+    },
+    "landed": {
+      "mean": 4.92,
+      "sd": 0.2726599243442907
+    },
+    "obstacle_collisions": {
+      "mean": 0.53,
+      "sd": 1.6419685155509547
+    },
+    "agent_collisions": {
+      "mean": 0.12,
+      "sd": 0.6556668284265951
+    },
+    "episode_length": {
+      "mean": 369.38,
+      "sd": 47.406852848187434
+    },
+    "safe_return": {
+      "mean": 0.92,
+      "sd": 0.2726599243442907
+    },
+    "rescue_success": {
+      "mean": 0.65,
+      "sd": 0.4793724854411022
+    },
+    "all_resolved": {
+      "mean": 1.0,
+      "sd": 0.0
+    }
+  },
+  "threshold_pass_rate": {
+    "delivery_utilization": 1.0,
+    "triage_efficiency": 0.99,
+    "lower_triage_delivery_floor": 1.0,
+    "acuity_priority_score": 0.72,
+    "priority_fairness_attainment": 1.0,
+    "triage_delivery_ordering_score": 0.84,
+    "triage_response_time_ordering_score": 0.9
+  },
+  "termination_reasons": {
+    "fleet_exhausted_after_outcome": 8,
+    "mission_success": 59,
+    "safe_return_below_application_thresholds": 8,
+    "safe_return_with_patient_losses": 25
+  }
+}

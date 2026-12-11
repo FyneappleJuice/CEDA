@@ -108,6 +108,7 @@ pip install -r requirements.txt
 | Paper | Command | Output | Runtime* |
 |---|---|---|---|
 | Sec. 5.4, Fig. 7: per-class response times, cumulative delivery proportions | `python evaluation/fairness_eval.py` | `results/fairness_records.csv`, `results/fairness_by_class.json`, `figures/fairness_wait_by_class.png` | ~15 min |
+| Sec. 5.6, Table 6: CEDA column of the baseline comparison (same episodes as Fig. 7) | `python evaluation/table_eval.py` | `results/table_ceda.json`, `results/table_ceda_episodes.csv` | ~10 min |
 | Sec. 5.7, Supp. S2: cross-layer stress grid | `python evaluation/cross_layer.py` | `results/crosslayer_stress.json`, `figures/crosslayer_heatmap.png` | ~1.5 h |
 | Sec. 5.8, Fig. 8: cross-layer awareness ablation | `python evaluation/ablation_eval.py` | `results/ablation_seeded.json` (+ paired statistics printed) | ~1.2 h |
 | Fig. 8 plot | `python evaluation/ablation_figure.py` | `figures/ablation_figure.png` | seconds |
@@ -116,7 +117,7 @@ pip install -r requirements.txt
 
 \*On one NVIDIA RTX 4080 SUPER. `python evaluation/fairness_eval.py --records results/fairness_records.csv` and `python evaluation/ablation_figure.py` recompute statistics and figures from the saved files without simulating.
 
-Seeds: the fairness and stress evaluations use seed 12345 + *i* for episode *i*; the ablation uses 1000 + *i*. Every ablation condition and every stress cell uses the same seeds, so conditions are compared on identical episodes.
+Seeds: the fairness, baseline-table and stress evaluations use seed 12345 + *i* for episode *i*; the ablation uses 1000 + *i*. Every ablation condition and every stress cell uses the same seeds, so conditions are compared on identical episodes.
 
 The files in `results/` were produced with PyTorch 2.11 (CUDA 12.8) and NumPy 2.1 on the GPU above. Running on a CPU or with other library versions can change floating-point results slightly, which can flip near-tied greedy actions and alter individual episodes; summary statistics should agree closely but not necessarily to every digit.
 
